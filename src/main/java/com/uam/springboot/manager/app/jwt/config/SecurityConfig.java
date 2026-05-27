@@ -31,7 +31,26 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**").permitAll()
-                        .anyRequest().authenticated()
+                        .requestMatchers(
+                                "/", "/login", "/inicio", "/index.html", "/assets/**", "/favicon.ico",
+                                "/planificacion", "/solver", "/plantillas", "/excepciones",
+                                "/solicitudes", "/solicitudes/nueva",
+                                "/ambientes", "/equipos", "/bloques",
+                                "/facultades", "/carreras", "/profesores", "/coordinadores",
+                                "/asignaturas", "/grupos", "/periodos",
+                                "/usuarios", "/roles", "/operadores",
+                                "/legacy/**", "/crear/**", "/listar/**", "/all/**",
+                                "/css/**", "/js/**", "/img/**", "/images/**", "/webjars/**",
+                                "/metadata/**"
+                        ).permitAll()
+                        .requestMatchers(
+                                "/ambientes/**", "/asignaturas/**", "/bloques/**", "/carreras/**",
+                                "/coordinadores/**", "/equipos/**", "/facultades/**", "/grupos/**",
+                                "/operadores-logistica/**", "/periodos/**", "/profesores/**",
+                                "/roles/**", "/usuarios/**", "/solicitudes/**", "/solicitud-items/**",
+                                "/plantillas/**", "/excepciones/**", "/planificacion/**"
+                        ).authenticated()
+                        .anyRequest().permitAll()
                 )
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)  // Esto está bien, sin sesiones en memoria

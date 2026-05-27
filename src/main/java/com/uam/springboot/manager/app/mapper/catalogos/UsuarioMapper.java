@@ -22,6 +22,7 @@ public abstract class UsuarioMapper extends GenericBaseMapper<Usuario, UsuarioRe
 
     @Override
     @Mapping(target = "roles", source = "rolIds")
+    @Mapping(target = "passwordHash", source = "password")
     public abstract Usuario toEntity(UsuarioRequestDTO dto);
 
     protected Set<Rol> mapRolIds(Set<Long> ids) {

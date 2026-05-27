@@ -1,109 +1,68 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="${tittle}">Mi Página</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" /> <!-- Iconos -->
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/viewstyles.css">
+    <title th:text="${pageTitle}">Planificacion</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/viewstyles.css}">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
 <body>
-    
-    <div th:replace="~{fragments/board :: board}">
-        <div th:fragment="contenido">
-            <h1>PROYECCION</h1>
-            <div class="bg-[#F0F2F7] min-h-screen flex">
-                <!-- Main content -->
-                <main class="flex-1 p-6 max-w-full">
-            
-                    <!-- Tabs -->
-                    <nav class="flex space-x-8 border-b border-gray-300 mb-6 select-none text-xs font-semibold">
-                        <button class="text-gray-400 py-2">C R E A R</button>
-                        <button class="text-indigo-600 border-b-2 border-indigo-600 py-2">L I S T A R</button>
-                        <button class="text-gray-400 py-2">E D I T A R</button>
-                    </nav>
-            
-                    <!-- Filters and Add/Delete buttons -->
-                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 space-y-3 sm:space-y-0">
-                        <div class="flex space-x-3">
-                            <input type="text" placeholder="Label" aria-label="Label filter"
-                                class="border border-gray-300 rounded-md text-xs text-gray-600 px-3 py-1 focus:outline-none focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600" />
-                            <button disabled
-                                class="bg-gray-300 text-gray-400 text-xs rounded-md px-3 py-1 cursor-not-allowed select-none">
-                                SEARCH
-                            </button>
-                        </div>
-                        <div class="flex gap-3">
-                            <button
-                                class="bg-indigo-600 text-white text-xs font-semibold rounded-md px-4 py-2 hover:bg-indigo-700 select-none"
-                                type="button">ADD ATTRIBUTE</button>
-                            <button
-                                class="bg-red-600 text-white text-xs font-semibold rounded-md px-4 py-2 hover:bg-red-700 select-none"
-                                type="button">DELETE ATTRIBUTE</button>
-                        </div>
-                    </div>
-            
-                    <!-- Table -->
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-xs text-left text-gray-600 border-separate border-spacing-y-2">
-                            <thead>
-                                <tr class="border-b border-gray-300">
-                                    <th class="py-2 font-semibold text-gray-900 w-[5%]"></th>
-                                    <th class="py-2 font-semibold text-gray-900 w-[10%]">ID</th>
-                                    <th class="py-2 font-semibold text-gray-900 w-[20%]">FECHA</th>
-                                    <th class="py-2 font-semibold text-gray-900 w-[30%]">PLANIFICADOR</th>
-                                    <th class="py-2 font-semibold text-gray-900 w-[20%]">ASIGNACIONES</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <!-- Row 1 -->
-                                <tr class="bg-white rounded-lg shadow-sm hover:shadow-md transition-all duration-200 group">
-                                    <td class="py-3 px-2 text-center">
-                                        <input type="checkbox" checked class="w-4 h-4 text-indigo-600 rounded border-gray-300" />
-                                    </td>
-                                    <td class="py-3 px-2 font-semibold text-gray-900">01</td>
-                                    <td class="py-3 px-2">2025-05-12</td>
-                                    <td class="py-3 px-2">Lucía Morales</td>
-                                    <td class="py-3 px-2">6</td>
-                                    <td class="py-3 px-2 text-center">
-                                        <button
-                                            class="edit-btn bg-indigo-600 text-white text-xs font-semibold rounded-md px-3 py-1 hover:bg-indigo-700 transition duration-200">
-                                            EDIT
-                                        </button>
-                                    </td>
-                                </tr>
-            
-                                <!-- Row 2 -->
-                                <tr class="bg-white rounded-lg shadow-sm hover:shadow-md transition-all duration-200 group">
-                                    <td class="py-3 px-2 text-center">
-                                        <input type="checkbox" checked class="w-4 h-4 text-indigo-600 rounded border-gray-300" />
-                                      </td>
-                                      <td class="py-3 px-2 font-semibold text-gray-900">02</td>
-                                      <td class="py-3 px-2">2025-05-19</td>
-                                      <td class="py-3 px-2">Jason Mraz</td>
-                                      <td class="py-3 px-2">4</td>
-                                    </td>
-                                    <td class="py-3 px-2 text-center">
-                                      <button
-                                        class="edit-btn bg-indigo-600 text-white text-xs font-semibold rounded-md px-3 py-1 hover:bg-indigo-700 transition duration-200">
-                                        EDIT
-                                      </button>
-                                    </td>
-                                  </tr>
-            
-                            </tbody>
-                        </table>
-                    </div>
-                </main>
-            </div>
-        </div>
-    </div>
-    
-    <script src="/js/script.js" defer></script>
-</body>
+<div th:replace="~{fragments/board :: board}">
+    <div th:fragment="contenido">
+        <section class="app-hero mb-6">
+            <h2>Vista de planificacion</h2>
+            <p>Consulta las reservas proyectadas y revisa la carga de ambientes por fecha.</p>
+        </section>
 
+        <section class="app-toolbar">
+            <div class="app-tabs">
+                <a th:href="@{/listar/planificacion}" class="app-tab-active">Planificacion</a>
+                <a th:href="@{/listar/plantillas}">Plantillas</a>
+                <a th:href="@{/listar/excepcionReserva}">Excepciones</a>
+            </div>
+            <a th:href="@{/crear/plantillas}" class="app-primary-button">
+                <i class="fas fa-circle-plus"></i> Nueva plantilla
+            </a>
+        </section>
+
+        <section class="app-section p-6 mb-6">
+            <div class="app-form-grid">
+                <div class="app-form-field">
+                    <label for="periodoAcademicoId">Periodo academico</label>
+                    <input id="periodoAcademicoId" type="number" placeholder="ID del periodo">
+                </div>
+                <div class="app-form-field">
+                    <label for="fechaPlanificacion">Fecha</label>
+                    <input id="fechaPlanificacion" type="date">
+                </div>
+            </div>
+        </section>
+
+        <section class="app-table-wrap">
+            <table class="app-table">
+                <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Ambiente</th>
+                    <th>Bloque</th>
+                    <th>Grupo</th>
+                    <th>Estado</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td colspan="5" class="text-gray-500">Selecciona un periodo y una fecha para consultar la planificacion.</td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+</div>
+
+<script th:src="@{/js/script.js}" defer></script>
+</body>
 </html>

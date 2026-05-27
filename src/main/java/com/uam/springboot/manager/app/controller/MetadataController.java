@@ -27,9 +27,18 @@ public class MetadataController {
 
         Class<?> dtoClass = Class.forName(
                 "com.uam.springboot.manager.app.dto." + paquete + ".requestDTOs." + dto);
+        return buildMetadata(dtoClass);
+    }
 
+    @GetMapping("/{dto}")
+    public Map<String,Object> metadata(@PathVariable String dto) throws ClassNotFoundException {
+        Class<?> dtoClass = findRequestDto(dto);
+        return buildMetadata(dtoClass);
+    }
+
+    private Map<String,Object> buildMetadata(Class<?> dtoClass) {
         Map<String,Object> meta = new LinkedHashMap<>();
-        meta.put("entity", dto);
+        meta.put("entity", dtoClass.getSimpleName());
 
         /* ---------- 1. baseUrl ------------------------------------------------ */
         String base = calcularBaseUrl(dtoClass);
@@ -56,6 +65,18 @@ public class MetadataController {
         }
         meta.put("fields", fields);
         return meta;
+    }
+
+    private Class<?> findRequestDto(String dto) throws ClassNotFoundException {
+        for (String paquete : List.of("catalogos", "operacion", "solicitud")) {
+            try {
+                return Class.forName(
+                        "com.uam.springboot.manager.app.dto." + paquete + ".requestDTOs." + dto);
+            } catch (ClassNotFoundException ignored) {
+                // Try next DTO package.
+            }
+        }
+        throw new ClassNotFoundException("Request DTO no encontrado: " + dto);
     }
 
     /* ---------- helpers ------------------------------------------------------ */

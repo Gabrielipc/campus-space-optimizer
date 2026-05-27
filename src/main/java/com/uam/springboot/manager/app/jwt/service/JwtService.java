@@ -3,6 +3,7 @@ package com.uam.springboot.manager.app.jwt.service;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
@@ -12,12 +13,13 @@ import java.util.Date;
 @Service
 public class JwtService {
 
-    // Clave de 32 caracteres (256 bits).
-    private static final String SECRET = "3XampleSecretKeyWithAtLeast32Chars!";
-
-    private final SecretKey secretKey = Keys.hmacShaKeyFor(SECRET.getBytes());
+    private final SecretKey secretKey;
 
     private static final long EXPIRATION_TIME = 1000 * 60 * 60; // 1 hora
+
+    public JwtService(@Value("${app.jwt.secret}") String secret) {
+        this.secretKey = Keys.hmacShaKeyFor(secret.getBytes());
+    }
 
     public String generateToken(String username) {
         return Jwts.builder()
