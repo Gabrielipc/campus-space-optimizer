@@ -6,11 +6,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.lang.reflect.Field;
 import java.util.Map;
 
 @Controller
+@RequestMapping("/legacy")
 public class MainController {
     @GetMapping("/execpciones")
     public String showTPage(Model model) {
@@ -159,6 +161,14 @@ public class MainController {
     @GetMapping("/listar/solicitud")
     public String showL_SolicitudaPage(Model model) { // C R E A R - Rol
         return "Solicitudes/listar_solicitud";
+    }
+
+    @GetMapping("/listar/planificacion")
+    public String showPlanificacionPage(Model model) {
+        model.addAttribute("pageTitle", "Planificacion");
+        model.addAttribute("activeRoute", "planificacion");
+        model.addAttribute("breadcrumbs", java.util.List.of("Planificacion", "Vista general"));
+        return "proyeccion";
     }
 
     @GetMapping("/crear/plantillas")

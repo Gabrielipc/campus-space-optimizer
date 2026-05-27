@@ -3,6 +3,7 @@ package com.uam.springboot.manager.app.model.catalogos;
 
 import com.uam.springboot.manager.app.model.Identifiable;
 import jakarta.persistence.Entity;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Min;
@@ -17,6 +18,10 @@ import lombok.Setter;
 @Setter
 public class Grupo extends Identifiable {
 
+    @NotNull
+    @ManyToOne
+    private Asignatura asignatura;
+
     @NotBlank
     private String codigo;
 
@@ -24,7 +29,7 @@ public class Grupo extends Identifiable {
     @NotNull
     private Integer numeroEstudiantes;
 
-    @OneToOne
+    @ManyToOne
     private Profesor profesor;
 
     @Min(1)

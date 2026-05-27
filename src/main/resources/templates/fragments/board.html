@@ -1,224 +1,162 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
-<body class="bg-gray-100">
-  <div th:fragment="board">
-    <!-- Sidebar -->
-    <div
-      class="sidebar w-16 h-screen bg-white text-gray-800 fixed left-0 top-0 overflow-y-auto shadow-md transition-all duration-300 ease-in-out group hover:w-64">
-      <h2 class="text-xl font-bold py-4 border-b flex items-center justify-center gap-2">
-        <img src="/img/graco.svg" class="w-8 h-8 transform scale-150 group-hover:scale-0 transition-all duration-300"
-          alt="Logo">
-        <span class="hidden group-hover:block">Ambientes UAM</span>
-      </h2>
+<body>
+<div th:fragment="board" class="app-shell">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 
-        <!-- Menú -->
-        <ul class="menu-espacio space-y-1 px-4 flex flex-col gap-y-3 group-hover:gap-y-1 transition-all duration-300">
-            <!-- Inicio -->
-            <li>
-                <a th:href="@{/inicio}"
-                   class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">
-                    <i class="fas fa-home transform scale-150 group-hover:scale-100 transition-all duration-300"></i>
-                    <span class="hidden group-hover:block">Inicio</span>
-                </a>
-            </li>
-
-            <!-- Solicitud -->
-            <li>
-                <a th:href="@{/listar/solicitud}"
-                   class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">
-                    <i class="fas fa-file-signature transform scale-150 group-hover:scale-100 transition-all duration-300"></i>
-                    <span class="hidden group-hover:block">Solicitud</span>
-                </a>
-            </li>
-
-            <!-- Periodo Académico -->
-            <li>
-                <a th:href="@{/listar/pAcademico}"
-                   class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">
-                    <i class="fas fa-calendar-alt transform scale-150 group-hover:scale-100 transition-all duration-300"></i>
-                    <span class="hidden group-hover:block">Periodo Académico</span>
-                </a>
-            </li>
-
-            <!-- Carrera -->
-            <li>
-                <a th:href="@{/listar/carrera}"
-                   class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">
-                    <i class="fas fa-graduation-cap transform scale-150 group-hover:scale-100 transition-all duration-300"></i>
-                    <span class="hidden group-hover:block">Carrera</span>
-                </a>
-            </li>
-
-            <!-- Facultad -->
-            <li>
-                <a th:href="@{/all/facultad}"
-                   class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">
-                    <i class="fas fa-university transform scale-150 group-hover:scale-100 transition-all duration-300"></i>
-                    <span class="hidden group-hover:block">Facultad</span>
-                </a>
-            </li>
-
-            <!-- Profesor -->
-            <li>
-                <a th:href="@{/listar/profesor}"
-                   class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">
-                    <i class="fas fa-chalkboard-teacher transform scale-150 group-hover:scale-100 transition-all duration-300"></i>
-                    <span class="hidden group-hover:block">Profesor</span>
-                </a>
-            </li>
-
-            <!-- Asignatura -->
-            <li>
-                <a th:href="@{/listar/asignatura}"
-                   class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">
-                    <i class="fas fa-book-open transform scale-150 group-hover:scale-100 transition-all duration-300"></i>
-                    <span class="hidden group-hover:block">Asignatura</span>
-                </a>
-            </li>
-
-            <!-- Grupos -->
-            <li>
-                <a th:href="@{/listar/grupo}"
-                   class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">
-                    <i class="fas fa-users transform scale-150 group-hover:scale-100 transition-all duration-300"></i>
-                    <span class="hidden group-hover:block">Grupos</span>
-                </a>
-            </li>
-
-            <!-- Coordinador -->
-            <li>
-                <a th:href="@{/listar/coordinador}"
-                   class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">
-                    <i class="fas fa-user-cog transform scale-150 group-hover:scale-100 transition-all duration-300"></i>
-                    <span class="hidden group-hover:block">Coordinador</span>
-                </a>
-            </li>
-
-            <!-- Roles -->
-            <li>
-                <a th:href="@{/all/roles}"
-                   class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">
-                    <i class="fas fa-user-tag transform scale-150 group-hover:scale-100 transition-all duration-300"></i>
-                    <span class="hidden group-hover:block">Roles</span>
-                </a>
-            </li>
-
-            <!-- Usuario -->
-            <li>
-                <a th:href="@{/listar/usuario}"
-                   class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">
-                    <i class="fas fa-user transform scale-150 group-hover:scale-100 transition-all duration-300"></i>
-                    <span class="hidden group-hover:block">Usuario</span>
-                </a>
-            </li>
-
-            <!-- Ambiente -->
-            <li>
-                <a th:href="@{/listar/ambiente}"
-                   class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">
-                    <i class="fas fa-door-open transform scale-150 group-hover:scale-100 transition-all duration-300"></i>
-                    <span class="hidden group-hover:block">Ambiente</span>
-                </a>
-            </li>
-
-            <!-- Equipo de Ambiente -->
-            <li>
-                <a th:href="@{/listar/eAmbiente}"
-                   class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">
-                    <i class="fas fa-tools transform scale-150 group-hover:scale-100 transition-all duration-300"></i>
-                    <span class="hidden group-hover:block">Equipo de Ambiente</span>
-                </a>
-            </li>
-
-            <!-- Bloque Horario -->
-            <li>
-                <a th:href="@{/listar/bHorario}"
-                   class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">
-                    <i class="fas fa-clock transform scale-150 group-hover:scale-100 transition-all duration-300"></i>
-                    <span class="hidden group-hover:block">Bloque Horario</span>
-                </a>
-            </li>
-
-            <!-- Excepción de Reserva -->
-            <li>
-                <a th:href="@{/listar/excepcionReserva}"
-                   class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">
-                    <i class="fas fa-ban transform scale-150 group-hover:scale-100 transition-all duration-300"></i>
-                    <span class="hidden group-hover:block">Excepción de Reserva</span>
-                </a>
-            </li>
-
-            <!-- Planificación -->
-            <li>
-                <a th:href="@{/listar/planificacion}"
-                   class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">
-                    <i class="fas fa-calendar-check transform scale-150 group-hover:scale-100 transition-all duration-300"></i>
-                    <span class="hidden group-hover:block">Planificación</span>
-                </a>
-            </li>
-
-            <!-- Reserva de Plantilla -->
-            <li>
-                <a th:href="@{/listar/plantillas}"
-                   class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">
-                    <i class="fas fa-file-alt transform scale-150 group-hover:scale-100 transition-all duration-300"></i>
-                    <span class="hidden group-hover:block">Reserva de Plantilla</span>
-                </a>
-            </li>
-        </ul>
-    </div>
-
-    <div class="main-content flex-1 transition-all duration-300 ease-in-out ml-16">
-      <!-- Header -->
-      <div class="flex-1 justify-between items-center p-4 bg-white border-b">
-        <!-- Título y Navegación -->
-        <div class="flex flex-col space-y-1">
-
-          <div>
-            <h1 class="text-xl font-semibold">Content Management</h1>
-          </div>
-<!--          <div class="flex justify-center items-center h-auto p-2 space-x-6">-->
-<!--            &lt;!&ndash; Lista de navegacion &ndash;&gt;-->
-<!--            <nav class="flex space-x-6">-->
-<!--              <ul class="flex space-x-6 text-gray-700">-->
-<!--                <li><a href="#"-->
-<!--                    class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">Welcome!</a>-->
-<!--                </li>-->
-<!--                <li><a href="#"-->
-<!--                    class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">List</a>-->
-<!--                </li>-->
-<!--                <li><a href="#"-->
-<!--                    class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">Calendar</a>-->
-<!--                </li>-->
-<!--                <li><a href="#"-->
-<!--                    class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">Board</a>-->
-<!--                </li>-->
-<!--                <li><a href="#"-->
-<!--                    class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">Gantt</a>-->
-<!--                </li>-->
-<!--                <li><a href="#"-->
-<!--                    class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">Timeline</a>-->
-<!--                </li>-->
-<!--                <li><a href="#"-->
-<!--                    class="flex items-center gap-3 px-3 py-2 rounded-md text-gray-800 hover:text-[#2172e4]">View</a>-->
-<!--                </li>-->
-<!--              </ul>-->
-<!--            </nav>-->
-<!--            &lt;!&ndash; Botones &ndash;&gt;-->
-<!--            <div class="flex space-x-6">-->
-<!--              <button class="p-2 border rounded text-gray-700 hover:text-blue-500">Automate</button>-->
-<!--              <button class="p-2 border rounded text-gray-700 hover:text-blue-500">Share</button>-->
-<!--            </div>-->
-<!--          </div>-->
+    <aside class="app-sidebar">
+        <div class="app-brand">
+            <div class="app-brand-mark">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="app-brand-copy">
+                <strong>Aulas UAM</strong>
+                <span>Gestion de espacios</span>
+            </div>
         </div>
-      </div>
 
-      <!-- Contenido principal -->
-      <div class="flex-1 p-6 bg-gray-100" th:insert="~{::contenido}"></div>
+        <nav class="app-nav" aria-label="Principal">
+            <section class="app-nav-group">
+                <p>General</p>
+                <a th:href="@{/inicio}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'inicio'} ? ' app-nav-item-active'">
+                    <i class="fas fa-table-columns"></i><span>Inicio</span>
+                </a>
+            </section>
+
+            <section class="app-nav-group">
+                <p>Planificacion</p>
+                <a th:href="@{/listar/planificacion}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'planificacion'} ? ' app-nav-item-active'">
+                    <i class="fas fa-calendar-days"></i><span>Ver planificacion</span>
+                </a>
+                <a th:href="@{/listar/plantillas}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'plantillas'} ? ' app-nav-item-active'">
+                    <i class="fas fa-table-cells-large"></i><span>Plantillas</span>
+                </a>
+                <a th:href="@{/listar/excepcionReserva}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'excepciones'} ? ' app-nav-item-active'">
+                    <i class="fas fa-calendar-xmark"></i><span>Excepciones</span>
+                </a>
+            </section>
+
+            <section class="app-nav-group">
+                <p>Solicitudes</p>
+                <a th:href="@{/listar/solicitud}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'solicitudes'} ? ' app-nav-item-active'">
+                    <i class="fas fa-file-lines"></i><span>Listar solicitudes</span>
+                </a>
+                <a th:href="@{/crear/solicitud}" class="app-nav-item">
+                    <i class="fas fa-circle-plus"></i><span>Crear solicitud</span>
+                </a>
+            </section>
+
+            <section class="app-nav-group">
+                <p>Espacios</p>
+                <a th:href="@{/listar/ambiente}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'ambientes'} ? ' app-nav-item-active'">
+                    <i class="fas fa-building"></i><span>Ambientes</span>
+                </a>
+                <a th:href="@{/listar/eAmbiente}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'equipos'} ? ' app-nav-item-active'">
+                    <i class="fas fa-screwdriver-wrench"></i><span>Equipos</span>
+                </a>
+                <a th:href="@{/listar/bHorario}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'bloques'} ? ' app-nav-item-active'">
+                    <i class="fas fa-clock"></i><span>Bloques horarios</span>
+                </a>
+            </section>
+
+            <section class="app-nav-group">
+                <p>Academico</p>
+                <a th:href="@{/all/facultad}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'facultades'} ? ' app-nav-item-active'">
+                    <i class="fas fa-university"></i><span>Facultades</span>
+                </a>
+                <a th:href="@{/listar/carrera}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'carreras'} ? ' app-nav-item-active'">
+                    <i class="fas fa-book-open"></i><span>Carreras</span>
+                </a>
+                <a th:href="@{/listar/profesor}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'profesores'} ? ' app-nav-item-active'">
+                    <i class="fas fa-users"></i><span>Profesores</span>
+                </a>
+                <a th:href="@{/listar/coordinador}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'coordinadores'} ? ' app-nav-item-active'">
+                    <i class="fas fa-user-gear"></i><span>Coordinadores</span>
+                </a>
+                <a th:href="@{/listar/asignatura}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'asignaturas'} ? ' app-nav-item-active'">
+                    <i class="fas fa-book"></i><span>Asignaturas</span>
+                </a>
+                <a th:href="@{/listar/grupo}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'grupos'} ? ' app-nav-item-active'">
+                    <i class="fas fa-users-line"></i><span>Grupos</span>
+                </a>
+                <a th:href="@{/listar/pAcademico}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'periodos'} ? ' app-nav-item-active'">
+                    <i class="fas fa-calendar"></i><span>Periodos</span>
+                </a>
+            </section>
+
+            <section class="app-nav-group">
+                <p>Seguridad</p>
+                <a th:href="@{/listar/usuario}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'usuarios'} ? ' app-nav-item-active'">
+                    <i class="fas fa-user"></i><span>Usuarios</span>
+                </a>
+                <a th:href="@{/all/roles}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'roles'} ? ' app-nav-item-active'">
+                    <i class="fas fa-shield-halved"></i><span>Roles</span>
+                </a>
+                <a th:href="@{/all/oLogistico}" class="app-nav-item"
+                   th:classappend="${activeRoute == 'operadores'} ? ' app-nav-item-active'">
+                    <i class="fas fa-truck"></i><span>Operadores logisticos</span>
+                </a>
+            </section>
+        </nav>
+
+        <div class="app-sidebar-version">v1.0 &middot; Sistema Academico</div>
+    </aside>
+
+    <div class="app-main">
+        <header class="app-header">
+            <div class="app-breadcrumbs" aria-label="Breadcrumb">
+                <span th:each="crumb, stat : ${breadcrumbs}">
+                    <span th:if="${!stat.first}" class="app-breadcrumb-separator">/</span>
+                    <span th:text="${crumb}" th:classappend="${stat.last} ? ' app-breadcrumb-current'">Inicio</span>
+                </span>
+            </div>
+            <div class="app-header-actions">
+                <label class="app-search">
+                    <i class="fas fa-search"></i>
+                    <input type="search" placeholder="Buscar..." aria-label="Buscar">
+                </label>
+                <button type="button" class="app-icon-button" aria-label="Notificaciones">
+                    <i class="fas fa-bell"></i>
+                </button>
+                <div class="app-user">
+                    <span class="app-avatar">AC</span>
+                    <span class="app-user-copy">
+                        <strong>Admin Coordinador</strong>
+                        <small>admin@uam.edu</small>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <div class="app-content-inner">
+                <div class="app-page-title">
+                    <h1 th:text="${pageTitle}">Inicio</h1>
+                </div>
+                <div th:insert="~{::contenido}"></div>
+            </div>
+        </main>
     </div>
-
-  </div>
+</div>
 </body>
 
 </html>

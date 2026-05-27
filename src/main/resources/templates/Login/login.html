@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Acceso al Sistema | UAMV</title>
+  <link rel="icon" th:href="@{/img/graco.svg}">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     .login-container {
@@ -17,32 +18,29 @@
 <body class="h-screen flex items-center justify-center bg-gray-100">
 <div class="login-container rounded-2xl p-8 w-96 shadow-2xl animate-fade-in">
   <div class="text-center mb-8">
-    <img src="/images/logo-uamv.png" alt="Logo UAMV" class="h-20 mx-auto mb-4">
-    <h1 class="text-2xl font-bold text-gray-800">Sistema de Gestión Académica</h1>
+    <img th:src="@{/img/graco.svg}" alt="Logo UAMV" class="h-20 mx-auto mb-4">
+    <h1 class="text-2xl font-bold text-gray-800">Sistema de Gestion Academica</h1>
     <p class="text-gray-600 mt-2">Acceso seguro para personal autorizado</p>
   </div>
 
-  <form id="loginForm" class="space-y-6" th:action="@{/login}" method="post">
+  <form id="loginForm" class="space-y-6">
     <div class="input-field bg-white rounded-lg p-3 transition-all duration-200">
       <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Correo Institucional</label>
       <input type="email" id="email" name="email" required
              class="w-full border-none p-0 focus:ring-0 placeholder-gray-400"
-             placeholder="usuario@uamv.edu.ni"
-             pattern="^[a-zA-Z0-9._%+-]+@uamv\.edu\.ni$"
-             title="Solo correos institucionales UAMV">
+             placeholder="usuario@uamv.edu.ni">
     </div>
 
     <div class="input-field bg-white rounded-lg p-3 transition-all duration-200">
-      <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Contraseña</label>
+      <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Contrasena</label>
       <input type="password" id="password" name="password" required
              class="w-full border-none p-0 focus:ring-0"
              minlength="2"
-             maxlength="20">
+             maxlength="100">
     </div>
 
     <button type="submit"
-            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg
-                           transition-all duration-200 transform hover:scale-[1.02] focus:outline-none"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-200 focus:outline-none"
             id="submitBtn">
       Ingresar al Sistema
     </button>
@@ -56,61 +54,34 @@
     e.preventDefault();
     const submitBtn = document.getElementById('submitBtn');
     submitBtn.disabled = true;
-    submitBtn.innerHTML = 'Verificando...';
+    submitBtn.textContent = 'Verificando...';
 
     try {
-      // Obtener lista de usuarios autorizados
-      const response = await fetch('/usuarios', {
-        method: 'GET',
+      const response = await fetch('auth/login', {
+        method: 'POST',
         headers: {
           'Content-Type': 'application/json'
-        }
+        },
+        body: JSON.stringify({
+          email: sanitizeInput(document.getElementById('email').value),
+          password: sanitizeInput(document.getElementById('password').value)
+        })
       });
 
-      if (!response.ok) throw new Error('Error en la autenticación');
+      if (!response.ok) throw new Error('Credenciales invalidas');
 
-      const users = await response.json();
-      const email = sanitizeInput(document.getElementById('email').value);
-      const password = sanitizeInput(document.getElementById('password').value);
-
-      // Validar credenciales
-      const user = users.find(u =>
-              u.email === email &&
-              verificarPassword(u.password, password) // En producción usar BCrypt del lado del servidor
-      );
-
-      if (!user) throw new Error('Credenciales inválidas');
-
-      // Manejar redirección por roles
-      const roles = user.roles.map(r => r.nombre);
-      let redirectUrl = '/';
-
-      if (roles.includes('Administrador')) {
-        redirectUrl = '/inicio';
-      } else if (roles.includes('Coordinador')) {
-        redirectUrl = '/inicio';
-      }
-
-      // Guardar sesión segura (en producción usar JWT o sesiones HTTP-only)
-      sessionStorage.setItem('userSession', JSON.stringify({
-        id: user.id,
-        email: user.email,
-        roles: roles,
-        expires: Date.now() + 3600000 // 1 hora
-      }));
-
-      window.location.href = redirectUrl;
-
+      const auth = await response.json();
+      sessionStorage.setItem('authToken', auth.token);
+      window.location.href = 'inicio';
     } catch (error) {
       mostrarError(error.message);
-      console.error('Error de autenticación:', error);
+      console.error('Error de autenticacion:', error);
     } finally {
       submitBtn.disabled = false;
-      submitBtn.innerHTML = 'Ingresar al Sistema';
+      submitBtn.textContent = 'Ingresar al Sistema';
     }
   });
 
-  // Funciones de seguridad
   function sanitizeInput(input) {
     return input.replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
@@ -120,12 +91,6 @@
     errorDiv.textContent = mensaje;
     errorDiv.classList.remove('hidden');
     setTimeout(() => errorDiv.classList.add('hidden'), 5000);
-  }
-
-  // En producción, esta verificación debe hacerse del lado del servidor
-  function verificarPassword(hashedPassword, password) {
-    // Implementar lógica real de verificación de contraseña
-    return true; // Temporal para pruebas
   }
 </script>
 </body>

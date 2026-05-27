@@ -1,155 +1,237 @@
-# Smart Campus Space Optimizer (SCSO)
+# Campus Space Optimizer
 
-### Automated University Space Allocation System via Constraint Optimization
+Sistema web para gestionar ambientes universitarios, solicitudes de reserva y planificacion de espacios academicos. El proyecto combina un backend Spring Boot con una SPA en React/Vite y un modulo de optimizacion con OptaPlanner para apoyar la asignacion de aulas, laboratorios y auditorios segun capacidad, equipamiento, accesibilidad y disponibilidad.
 
-## Overview
+## Vista previa
 
-**Smart Campus Space Optimizer (SCSO)** is an intelligent scheduling and space allocation system designed to automate the assignment of university spaces such as classrooms, laboratories, auditoriums, and outdoor areas.
 
-The system uses mathematical optimization techniques to generate efficient, conflict-free schedules for academic semesters, special events, and one-time activities. By matching each activity’s requirements with the available resources of campus spaces, SCSO helps universities maximize room usage, reduce scheduling conflicts, and improve the overall experience for students, faculty, and administrators.
 
-## Problem Statement
+## Funcionalidades principales
 
-Managing university spaces is often a manual, time-consuming, and error-prone process. Academic scheduling teams may rely on spreadsheets, manual data entry, or outdated tools, which can lead to:
+- Autenticacion con JWT y control de acceso para operaciones REST.
+- Gestion de catalogos academicos: ambientes, equipos, bloques horarios, facultades, carreras, profesores, coordinadores, asignaturas, grupos, periodos, usuarios, roles y operadores logisticos.
+- Registro y seguimiento de solicitudes de reserva academica.
+- Administracion de plantillas de reserva y excepciones operativas.
+- Planificacion diaria o por rango de fechas usando OptaPlanner.
+- Interfaz moderna en React con rutas protegidas y shell de navegacion.
+- Vistas legacy en Thymeleaf disponibles bajo rutas administrativas antiguas.
 
-- Double-booked rooms
-- Underutilized large spaces
-- Classes assigned to rooms without the required equipment
-- Difficulty handling last-minute changes
-- Cascading conflicts caused by maintenance closures or rescheduled classes
+## Stack tecnico
 
-SCSO addresses these challenges by providing an automated, constraint-based scheduling system that can adapt to complex academic and operational requirements.
+| Capa | Tecnologia |
+| --- | --- |
+| Backend | Java 17, Spring Boot 3.4.4, Spring MVC, Spring Security |
+| Persistencia | Spring Data JPA, Hibernate, PostgreSQL |
+| Optimizacion | OptaPlanner |
+| Mapeo | MapStruct, Lombok |
+| Frontend | React, Vite, TypeScript, Tailwind CSS |
+| UI | Radix UI, Material UI, Lucide React, Recharts |
+| Testing | JUnit, Spring Boot Test |
 
-## Core Objectives
+## Estructura del proyecto
 
-### Automate Scheduling
+```text
+.
++-- src/main/java/com/uam/springboot/manager/app
+|   +-- config/          # Configuracion y datos seed
+|   +-- controller/      # Controladores MVC, REST y SPA
+|   +-- dto/             # DTOs de request/response
+|   +-- jwt/             # Autenticacion y seguridad JWT
+|   +-- mapper/          # Mappers MapStruct
+|   +-- model/           # Entidades y modelo del solver
+|   +-- repository/      # Repositorios JPA
+|   +-- service/         # Logica de negocio
++-- src/main/resources
+|   +-- static/          # Build de la SPA y assets estaticos
+|   +-- templates/       # Vistas Thymeleaf legacy
+|   +-- application*.properties
++-- src/test/java        # Pruebas automatizadas
++-- UI                   # Frontend React/Vite
+```
 
-Generate complete, conflict-free schedules for academic terms without relying on manual room assignment.
+## Requisitos
 
-### Maximize Resource Utilization
+- Java 17
+- Maven Wrapper incluido en el repositorio
+- Node.js 18 o superior
+- npm
+- PostgreSQL
 
-Ensure that room capacity, equipment, accessibility features, and space type are properly matched with each activity’s needs.
+## Configuracion de base de datos
 
-### Support Dynamic Adaptability
+La aplicacion usa PostgreSQL y, por defecto, espera una base de datos local llamada `POOII_Ambientes`.
 
-Allow administrators to add events, reschedule activities, or handle room closures without disrupting the entire schedule.
+```sql
+CREATE DATABASE "POOII_Ambientes";
+```
 
-### Enforce Constraint Satisfaction
+La configuracion base esta en `src/main/resources/application.properties`:
 
-Respect strict scheduling rules while optimizing secondary preferences such as location convenience, transition buffers, and faculty preferences.
+```properties
+server.port=8181
+server.servlet.context-path=/api
+spring.datasource.url=jdbc:postgresql://localhost:5432/POOII_Ambientes
+spring.datasource.username=postgres
+spring.datasource.password=postgres
+app.jwt.secret=change-this-jwt-secret-minimum-32-chars
+```
 
-## Key Features
+Para evitar cambiar el archivo localmente, puedes sobrescribir credenciales al arrancar Spring Boot:
 
-### Resource Cataloging
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.arguments="--spring.datasource.username=postgres --spring.datasource.password=tu_password"
+```
 
-Maintain a structured catalog of all university spaces, including:
+En Windows PowerShell:
 
-- Maximum capacity
-- Room type
-- Available equipment
-- Accessibility features
-- Building and campus location
-- Availability windows
+```powershell
+.\mvnw.cmd spring-boot:run '-Dspring-boot.run.arguments=--spring.datasource.username=postgres --spring.datasource.password=tu_password'
+```
 
-### Activity Profiles
+Tambien puedes usar variables de entorno:
 
-Define detailed requirements for each class, activity, or event, including:
+```text
+DB_URL=jdbc:postgresql://localhost:5432/POOII_Ambientes
+DB_USERNAME=postgres
+DB_PASSWORD=tu_password
+JWT_SECRET=una_clave_larga_de_al_menos_32_caracteres
+```
 
-- Expected attendance
-- Duration
-- Recurrence pattern
-- Required equipment
-- Preferred room type
-- Faculty or department ownership
+## Ejecucion local
 
-### Solver Engine Integration
+### 1. Instalar dependencias del frontend
 
-Use a powerful optimization engine to calculate the best possible allocation. Potential solver technologies include:
+```bash
+cd UI
+npm install
+```
 
-- Google OR-Tools
-- Gurobi
-- IBM CPLEX
-- Custom constraint-programming models
+### 2. Compilar la SPA para Spring Boot
 
-### Conflict Resolution Dashboard
+Este comando genera los assets dentro de `src/main/resources/static`.
 
-Provide administrators with a clear interface to detect and resolve scheduling issues, such as:
+```bash
+npm run build:spring
+cd ..
+```
 
-- Impossible constraints
-- Overloaded time slots
-- Room shortages
-- Capacity mismatches
-- Missing equipment requirements
+### 3. Levantar el backend
 
-The dashboard can also suggest alternative rooms, time slots, or scheduling adjustments.
+```bash
+./mvnw spring-boot:run
+```
 
-### Reporting and Analytics
+En Windows:
 
-Generate insights to support better campus planning through:
+```powershell
+.\mvnw.cmd spring-boot:run
+```
 
-- Space utilization reports
-- Peak-hour analysis
-- Room occupancy trends
-- Resource bottleneck detection
-- Visual heat maps
+La aplicacion queda disponible en:
 
-## Technical Approach
+```text
+http://localhost:8181/api
+```
 
-The scheduling problem is modeled as a **Constraint Satisfaction Problem (CSP)**, where activities must be assigned to available spaces while satisfying a set of rules.
+Rutas utiles:
 
-The system evaluates possible combinations of rooms, time slots, activities, and constraints to produce an optimized schedule.
+- `http://localhost:8181/api/login`
+- `http://localhost:8181/api/inicio`
+- `http://localhost:8181/api/solicitudes`
+- `http://localhost:8181/api/planificacion`
+- `http://localhost:8181/api/solver`
 
-## Constraint Model
+## Datos de prueba
 
-### Hard Constraints
+El proyecto incluye un seeder activado con el perfil `seed`.
 
-Hard constraints are mandatory and must always be satisfied.
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=seed
+```
 
-Examples include:
+En Windows:
 
-- A room cannot host two events at the same time.
-- A room must have enough capacity for the assigned activity.
-- A laboratory class must be assigned to the correct lab type.
-- Required equipment must be available in the assigned room.
-- A room must be available during the scheduled time slot.
+```powershell
+.\mvnw.cmd spring-boot:run '-Dspring-boot.run.profiles=seed'
+```
 
-### Soft Constraints
+Usuarios creados por el seeder:
 
-Soft constraints are preferences that the solver attempts to optimize.
+| Rol | Email | Password |
+| --- | --- | --- |
+| Administrador | `admin@uam.edu.ni` | `admin123` |
+| Coordinador | `coord@uam.edu.ni` | `coord123` |
+| Logistica | `logistica@uam.edu.ni` | `logistica123` |
 
-Examples include:
+El perfil tambien crea facultad, carrera, ambientes, equipos, profesores, asignaturas, grupos, periodo academico, bloques horarios, solicitudes, plantillas y una excepcion de reserva.
 
-- Assigning departments to preferred buildings
-- Reducing walking distance for professors with back-to-back classes
-- Keeping student cohorts in nearby rooms
-- Leaving buffer time between bookings
-- Balancing utilization across campus spaces
+## Desarrollo frontend independiente
 
-## Expected Impact
+Para trabajar solo en la interfaz:
 
-By implementing SCSO, universities can significantly reduce the administrative effort required for semester planning while improving the quality and reliability of space allocation.
+```bash
+cd UI
+npm run dev
+```
 
-The system helps ensure that students and faculty are assigned to appropriate environments, reduces operational conflicts, and maximizes the value of university infrastructure.
+Si el backend esta corriendo en Spring Boot, configura la URL base de API para desarrollo:
 
-## Benefits
+```bash
+VITE_API_BASE_URL=http://localhost:8181/api npm run dev
+```
 
-- Reduced manual scheduling workload
-- Fewer room conflicts and booking errors
-- Improved room and equipment utilization
-- Better support for special events and last-minute changes
-- Data-driven campus planning
-- Improved experience for faculty, students, and administrators
+En Windows PowerShell:
 
-## Potential Use Cases
+```powershell
+$env:VITE_API_BASE_URL='http://localhost:8181/api'
+npm run dev
+```
 
-- Semester class scheduling
-- Laboratory and equipment-based course allocation
-- Auditorium and conference room booking
-- Special academic events
-- Exam room assignment
-- Maintenance-aware scheduling
-- Outdoor campus activity planning
+## API principal
 
-## License
+El backend se sirve bajo el context path `/api`. Algunos endpoints relevantes son:
 
-This project can be licensed under the MIT License or another open-source license depending on institutional requirements.
+| Modulo | Endpoint |
+| --- | --- |
+| Autenticacion | `POST /api/auth/login` |
+| Registro | `POST /api/auth/registry` |
+| Solicitudes | `/api/solicitudes` |
+| Items de solicitud | `/api/solicitud-items` |
+| Ambientes | `/api/ambientes` |
+| Plantillas | `/api/plantillas` |
+| Excepciones | `/api/excepciones` |
+| Solver diario | `GET /api/planificacion/solver` |
+| Solver por rango | `GET /api/planificacion/solver/rango` |
+| Solver y persistencia | `POST /api/planificacion/solver/rango/persist` |
+
+Ejemplo de planificacion por rango:
+
+```text
+GET /api/planificacion/solver/rango?periodoAcademicoId=1&fechaInicio=2026-02-02&fechaFin=2026-02-06
+```
+
+## Comandos utiles
+
+```bash
+# Ejecutar pruebas backend
+./mvnw test
+
+# Compilar frontend para servirlo desde Spring Boot
+cd UI && npm run build:spring
+
+# Build normal de frontend
+cd UI && npm run build
+
+# Levantar backend con datos seed
+./mvnw spring-boot:run -Dspring-boot.run.profiles=seed
+```
+
+## Notas de seguridad
+
+- Las credenciales del perfil `seed` son solo para desarrollo.
+- Cambia las credenciales de PostgreSQL antes de desplegar.
+- No publiques tokens JWT ni contrasenas reales en issues, commits o capturas.
+
+## Estado del proyecto
+
+Proyecto academico en evolucion. Actualmente incluye una SPA moderna servida por Spring Boot, endpoints REST protegidos por JWT, vistas Thymeleaf legacy y un flujo de planificacion apoyado por OptaPlanner.

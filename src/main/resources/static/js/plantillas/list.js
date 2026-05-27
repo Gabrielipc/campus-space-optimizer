@@ -57,7 +57,6 @@ async function cargarPlantillas() {
         });
     } catch (error) {
         console.error("❌ Error al cargar las plantillas:", error);
-        alert("❌ No se pudo cargar las plantillas. Verifica tu conexión.");
         tbody.innerHTML = "<tr><td colspan='7' class='text-center py-4'>❌ Error al cargar las plantillas.</td></tr>";
     }
 }
